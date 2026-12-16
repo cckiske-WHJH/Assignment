@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>704班日常作業繳交情況｜辛勤種花，期待好收穫</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#4a3426;--cream:#fff8e7;--sky:#cdeefa;--grass:#7cb648;--soil:#8a5a36}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Noto Sans TC',sans-serif;color:var(--ink);min-height:100vh;line-height:1.6;
+  background:linear-gradient(var(--sky),#f4fbe4 55%,#e5f3c8);padding:16px 12px 150px}
+main{max-width:820px;margin:0 auto;position:relative;z-index:1}
+.box{background:var(--cream);border:4px solid var(--ink);border-radius:28px 22px 30px 20px;box-shadow:6px 7px 0 rgba(74,52,38,.25)}
+h1{font-size:clamp(1.4rem,5vw,2rem);font-weight:900;text-align:center}
+.sub{text-align:center;font-weight:700;color:#4f7d27}
+.login{max-width:420px;margin:24px auto;padding:24px}
+label{display:block;font-weight:900;margin:14px 0 4px}
+select,input,button{font:inherit;color:var(--ink);border:3px solid var(--ink);border-radius:16px;padding:10px 14px;background:#fff}
+.login select,.login input,.login button{width:100%}
+button{cursor:pointer;background:#ffd95a;font-weight:900;box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.6}
+.login button{margin-top:20px;background:#9bd35a}
+:focus-visible{outline:4px solid #2f80c0;outline-offset:2px}
+.msg{color:#b3261e;font-weight:700;min-height:1.6em;margin-top:8px;text-align:center}
+.demo{background:#fff1a8;border:3px dashed var(--ink);border-radius:14px;padding:8px 12px;margin:10px 0;font-weight:700;text-align:center}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;margin:14px 0}
+.bar strong{font-size:1.2rem}
+.banner{position:relative;padding:18px 20px;margin:0 0 30px;font-size:clamp(1.05rem,4vw,1.35rem);font-weight:900;text-align:center}
+.banner::after{content:"";position:absolute;left:46px;bottom:-17px;width:26px;height:26px;background:inherit;
+  border:solid var(--ink);border-width:0 4px 4px 0;transform:rotate(45deg)}
+.s0{background:#e6f7c4}.s1{background:#ffc766}
+.s2{background:#e5383b;color:#fff;animation:blink 1s ease-in-out infinite}
+.s3{background:#5c0f4a;color:#fff}.sx{background:#eee6d6}
+@keyframes blink{50%{background:#ff7b6b;box-shadow:0 0 0 8px rgba(229,56,59,.35)}}
+@media (prefers-reduced-motion:reduce){.s2{animation:none}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stats div{border:3px solid var(--ink);border-radius:16px;text-align:center;padding:6px 2px;font-weight:700;font-size:.9rem}
+.stats b{display:block;font-size:1.5rem}
+.list{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:center;border:3px solid var(--ink);
+  border-radius:20px 16px 22px 14px;padding:12px 14px;box-shadow:4px 4px 0 rgba(74,52,38,.2)}
+.row small{display:block;font-size:.75rem;opacity:.75}
+.row .due{font-size:1.25rem;font-weight:900}
+.row .subj{font-weight:700;overflow-wrap:anywhere}
+.tag{border:3px solid var(--ink);border-radius:99px;padding:4px 12px;font-weight:900;white-space:nowrap;background:#fff}
+.A{background:linear-gradient(135deg,#dcf7b0,#86d36b)}.A .tag{background:#2f8f3e;color:#fff}
+.B{background:linear-gradient(135deg,#fff3a6,#ffbe4d)}.B .tag{background:#ffd21f}
+.C{background:linear-gradient(135deg,#ffd0c6,#ff7a6b)}.C .tag{background:#c62828;color:#fff}
+.N{background:#f3ecdc}
+.empty{padding:28px;text-align:center;font-weight:900}
+.garden{position:fixed;left:0;right:0;bottom:0;pointer-events:none;z-index:0}
+.garden svg{display:block;width:100%;height:140px}
+@media (max-width:520px){
+  .row{grid-template-columns:72px 1fr}.tag{grid-column:1/-1;text-align:center}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>🌷 704班日常作業繳交情況 🌷</h1>
+  <p class="sub">辛勤種花，期待好收穫</p>
+  <p class="demo" id="demoNote" hidden>🧪 示範模式：目前顯示的是假資料，任意輸入 5 碼即可試用。請在程式中填入 API_URL。</p>
+
+  <form class="box login" id="loginForm">
+    <p class="sub">🚪 花園大門</p>
+    <label for="student">座號姓名</label>
+    <select id="student" required><option value="">請選擇你的名字</option></select>
+    <label for="pw">密碼</label>
+    <input id="pw" type="password" inputmode="numeric" maxlength="5" autocomplete="off" required placeholder="請輸入學生身分證數字末5碼">
+    <button id="loginBtn">進入花園 🌱</button>
+    <p class="msg" id="loginMsg" role="alert"></p>
+  </form>
+
+  <section id="dash" hidden>
+    <div class="box bar">
+      <strong id="who"></strong>
+      <span><label for="month" style="display:inline">月份 </label><select id="month"></select>
+      <button type="button" id="logout">登出</button></span>
+    </div>
+    <div class="box banner" id="banner" role="status"></div>
+    <div class="stats" id="stats"></div>
+    <div class="list" id="list"></div>
+  </section>
+</main>
+<div class="garden" aria-hidden="true"></div>
+
+<script>
+/* ★ 部署 Apps Script 後，把「網頁應用程式網址」(結尾是 /exec) 貼在引號內 */
+const API_URL = '';
+
+const STUDENTS = ['01李岱臻','02林永喜','03林品妍','04林品璇','05林妤晴','06邱子芯','07張采穎','08張祐瑄','09陳依槿','10劉憶萱','11賴沛金','12賴苡安','13謝苡柔','15王辰祐','16林弘鎰','17林裕鈁','18邱渤洲','19紀    杰','20張承煜','21陳佑睿','22陳利昌','23游尚睿','24楊佳恩','25賴誠恩','26鍾牧辰'];
+const STATUS = {A:['A','🌸 準時'],B:['B','🌱 遲交'],C:['C','💧 缺交'],N:['N','🪴 尚未結算／耕耘中']};
+const $ = id => document.getElementById(id);
+let token = '', name = '', seq = 0;
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const ym = d => d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0');
+const shift = (m, n) => ym(new Date(+m.slice(0, 4), +m.slice(4) - 1 + n, 1));
+const thisMonth = () => ym(new Date());   // 使用者裝置的真實時間
+
+/* 「1225 國文L5」「12/25國文L5」→ 期限 + 科目 */
+function parseTitle(t) {
+  const s = t.normalize('NFKC').trim();
+  const m = s.match(/^(?:(\d{1,2})\s*[\/\-.月]\s*(\d{1,2})日?|(\d{1,2})(\d{2})(?!\d))\s*(.*)$/);
+  if (m) {
+    const mo = +(m[1] || m[3]), d = +(m[2] || m[4]);
+    if (mo >= 1 && mo <= 12 && d >= 1 && d <= 31) return { due: mo + '/' + String(d).padStart(2, '0'), subject: m[5] || '（未填科目）' };
+  }
+  return { due: '—', subject: s };
+}
+
+/* 由左至右；C 累加，A/B 歸零，空白或其他內容略過 */
+function streak(items) {
+  return items.reduce((n, i) => i.mark === 'C' ? n + 1 : (i.mark === 'A' || i.mark === 'B') ? 0 : n, 0);
+}
+
+async function api(body) {
+  if (!API_URL) return demo(body);
+  const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 30000);
+  try {
+    // 用 text/plain 送出，避免瀏覽器的 CORS 預檢
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), signal: ctrl.signal });
+    return await r.json();
+  } catch (e) { return { ok: false, error: 'NETWORK' }; }
+  finally { clearTimeout(timer); }
+}
+
+function demo(req) {
+  const cur = thisMonth();
+  const items = [['01 國文L4','A'],['04 數學3-1','B'],['08 英語U5','A'],['11 生物4-2','C'],['15 歷史L3','C'],['18 國文L5','']]
+    .map(([t, mark]) => ({ title: cur.slice(4) + t, mark }));
+  return Promise.resolve({ ok: true, token: 'demo', months: [cur], month: req.month, status: req.month === cur ? 'OK' : 'NO_SHEET', items: req.month === cur ? items : [] });
+}
+
+const ERR = { AUTH: '密碼不正確，再試一次喔！', LOCKED: '錯誤次數太多，請 10 分鐘後再試。', EXPIRED: '登入逾時，請重新登入。', NETWORK: '連不上伺服器，請檢查網路後再試。', SERVER: '系統讀取資料失敗，請告訴導師。' };
+
+function fillMonths(existing, selected) {
+  const cur = thisMonth();
+  const all = [...new Set([...existing, shift(cur, -1), cur, shift(cur, 1), selected])].sort().reverse();
+  $('month').replaceChildren(...all.map(m => new Option(`${m.slice(0, 4)}年${+m.slice(4)}月${m === cur ? '（本月）' : ''}`, m, false, m === selected)));
+}
+
+function banner(cls, text) { $('banner').className = 'box banner ' + cls; $('banner').textContent = text; }
+
+function render(data) {
+  $('stats').replaceChildren(); $('list').replaceChildren();
+  if (data.status !== 'OK') {
+    const text = data.status === 'NO_SHEET' ? '🌰 本月作業表尚未建立' : '🔍 這個月的作業表裡找不到你的名字，請告訴導師';
+    banner('sx', text); return;
+  }
+  const items = data.items, n = streak(items);
+  if (!items.some(i => 'ABC'.includes(i.mark) && i.mark)) banner('sx', '🪴 本月還沒有結算紀錄，繼續耕耘中！');
+  else if (n === 0) banner('s0', '☀️ 太棒了！小花盛開中，繼續保持好收穫！🌸');
+  else if (n === 1) banner('s1', '⚠️ 注意！目前累積 1 次缺交，小花需要澆水囉，下次要準時交作業！');
+  else if (n === 2) banner('s2', '🚨 危險警報！你已經「連續 2 次缺交」了！再缺交 1 次就會被「登記警告」處分，請立刻補交並準時繳交下一份作業！');
+  else banner('s3', `🛑 已連續 ${n} 次缺交，達連續 3 次缺交標準（符合登記警告處分條件），請盡速找導師處理！`);
+
+  const count = m => items.filter(i => m === 'N' ? !['A','B','C'].includes(i.mark) : i.mark === m).length;
+  $('stats').append(...Object.entries(STATUS).map(([k, [cls, label]]) => {
+    const d = el('div', cls, k === 'N' ? '🪴 耕耘中' : label); d.append(el('b', '', count(k))); return d;
+  }));
+  if (!items.length) { $('list').append(el('div', 'box empty', '🌱 這個月還沒有登記任何作業')); return; }
+  for (const it of items) {
+    const [cls, label] = STATUS[it.mark] || STATUS.N, p = parseTitle(it.title);
+    const row = el('article', 'row ' + cls);
+    const due = el('div'); due.append(el('small', '', '繳交期限'), el('span', 'due', p.due));
+    const sub = el('div'); sub.append(el('small', '', '科目章節'), el('span', 'subj', p.subject));
+    row.append(due, sub, el('span', 'tag', label));
+    $('list').append(row);
+  }
+}
+
+function logout(message) {
+  if (token) api({ action: 'logout', token });
+  token = ''; seq++;
+  try { sessionStorage.removeItem('hw704'); } catch (e) {}
+  $('dash').hidden = true; $('loginForm').hidden = false;
+  $('list').replaceChildren(); $('stats').replaceChildren(); $('banner').textContent = '';
+  $('loginForm').reset(); $('loginMsg').textContent = message || '';
+}
+
+function showDash(data) {
+  $('loginForm').hidden = true; $('dash').hidden = false;
+  $('who').textContent = '🧑‍🌾 ' + name.replace(/\s+/g, ' ');
+  fillMonths(data.months, data.month);
+  render(data);
+}
+
+async function loadMonth(month) {
+  const mine = ++seq;
+  banner('sx', '💧 澆水讀取中…'); $('stats').replaceChildren(); $('list').replaceChildren();
+  const data = await api({ action: 'data', token, month });
+  if (mine !== seq) return;            // 已切換月份或登出
+  if (data.error === 'EXPIRED') return logout(ERR.EXPIRED);
+  if (!data.ok) return banner('sx', ERR[data.error] || ERR.SERVER);
+  showDash(data);
+}
+
+STUDENTS.forEach(s => $('student').add(new Option(s.replace(/ /g, ' '), s)));
+$('demoNote').hidden = !!API_URL;
+
+$('loginForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const password = $('pw').value.normalize('NFKC').trim();
+  if (!/^\d{5}$/.test(password)) { $('loginMsg').textContent = '請輸入 5 位數字'; return; }
+  name = $('student').value;
+  $('loginBtn').disabled = true; $('loginMsg').textContent = '開門中…';
+  const data = await api({ action: 'login', name, password, month: thisMonth() });
+  $('loginBtn').disabled = false; $('pw').value = '';
+  if (!data.ok) { $('loginMsg').textContent = ERR[data.error] || ERR.SERVER; return; }
+  token = data.token; $('loginMsg').textContent = '';
+  try { sessionStorage.setItem('hw704', JSON.stringify({ token, name })); } catch (err) {}
+  showDash(data);
+});
+$('month').addEventListener('change', e => loadMonth(e.target.value));
+$('logout').addEventListener('click', () => logout());
+
+/* 重新整理頁面時維持登入(關閉分頁即失效) */
+try {
+  const saved = JSON.parse(sessionStorage.getItem('hw704'));
+  if (saved && API_URL) { token = saved.token; name = saved.name; $('loginForm').hidden = true; $('dash').hidden = false; fillMonths([], thisMonth()); loadMonth(thisMonth()); }
+} catch (e) {}
+
+/* 原創花園插畫：泥土、嫩葉、紅黃藍小花、瓢蟲與蝸牛 */
+(function () {
+  const ink = 'stroke="#4a3426" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const flower = (x, y, c) => `<path d="M${x} 108Q${x - 8} ${(y + 108) / 2} ${x} ${y}" fill="none" ${ink}/>
+    <path d="M${x - 3} 92q-22 -16 -28 2q14 12 28 -2" fill="#7cb648" ${ink}/>
+    ${[0,72,144,216,288].map(a => `<ellipse cx="${x}" cy="${y - 13}" rx="9" ry="13" fill="${c}" ${ink} transform="rotate(${a} ${x} ${y})"/>`).join('')}
+    <circle cx="${x}" cy="${y}" r="7" fill="#fff3c4" ${ink}/>`;
+  const ladybug = `<g transform="translate(250 100)"><path d="M-18 8a18 18 0 0 1 36 0z" fill="#e5483f" ${ink}/><path d="M0 -10V8" ${ink}/><circle cx="-8" cy="-1" r="3" fill="#4a3426"/><circle cx="8" cy="-1" r="3" fill="#4a3426"/><circle cx="22" cy="4" r="7" fill="#4a3426"/></g>`;
+  const snail = `<g transform="translate(590 98)"><path d="M-30 12Q10 14 24 10q6 -4 6 -20" fill="none" stroke="#e8c48f" stroke-width="10" stroke-linecap="round"/><circle cx="-6" cy="-2" r="17" fill="#d98e4a" ${ink}/><path d="M-6 -2a6 6 0 1 1 7 7a11 11 0 1 1 4 -15" fill="none" ${ink}/><circle cx="31" cy="-14" r="3" fill="#4a3426"/></g>`;
+  document.querySelector('.garden').innerHTML = `<svg viewBox="0 0 800 140" preserveAspectRatio="xMidYMax slice">
+    <path d="M0 105Q100 85 200 104T400 102T600 106T800 100V140H0Z" fill="#7cb648" ${ink}/>
+    <path d="M0 122Q200 108 400 122T800 120V140H0Z" fill="#8a5a36" ${ink}/>
+    ${flower(60,62,'#ef5b4c')}${flower(140,80,'#ffd23f')}${flower(360,78,'#5aa9e6')}${flower(470,66,'#ef5b4c')}${flower(690,76,'#ffd23f')}${flower(750,60,'#5aa9e6')}${ladybug}${snail}</svg>`;
+})();
+</script>
+</body>
+</html>
